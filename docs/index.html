@@ -129,7 +129,7 @@ $('form').onsubmit=async e=>{
   field.value='';visible(false);
   frame=document.createElement('iframe');
   frame.title='Eğitim platformu önizlemesi';
-  frame.setAttribute('sandbox','allow-scripts allow-modals');
+  frame.setAttribute('sandbox','allow-scripts allow-modals allow-forms');
   frame.setAttribute('allow','fullscreen');
   frame.setAttribute('referrerpolicy','no-referrer');
   frame.srcdoc=html;$('main').hidden=true;document.body.append(frame);frame.focus()
