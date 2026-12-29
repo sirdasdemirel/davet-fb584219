@@ -73,7 +73,7 @@ iframe{position:fixed;inset:0;width:100%;height:100%;border:none;background:whit
 <p id="error" role="alert"></p>
 <button id="submit" type="submit"><span>Önizlemeyi aç</span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
 </form>
-<p class="note"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="4" y="10" width="16" height="12" rx="3"/><path d="M7 10V7a5 5 0 0110 0v3m-5 5v2"/></svg>Örnek verilerle çalışır. Değişiklikler kaydedilmez.</p>
+<p class="note"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="4" y="10" width="16" height="12" rx="3"/><path d="M7 10V7a5 5 0 0110 0v3m-5 5v2"/></svg>Yalnızca davetli erişimi. İlerleme kaydedilmez.</p>
 </div></div>
 </main>
 <script>
@@ -81,7 +81,7 @@ iframe{position:fixed;inset:0;width:100%;height:100%;border:none;background:whit
 const $=s=>document.querySelector(s);
 const secret=location.hash.slice(1),enc=new TextEncoder(),dec=new TextDecoder('utf-8',{fatal:true});
 const field=$('#code'),eye=$('#eye'),button=$('#submit'),card=$('.card');
-let frame=null;
+let frame=null,mediaKey=null,allowed=new Set(),controller=null;
 window.addEventListener('hashchange',()=>location.reload());
 async function getBytes(name){
  const r=await fetch(name+'.bin',{credentials:'omit',referrerPolicy:'no-referrer',cache:'no-cache'});
@@ -125,7 +125,12 @@ $('form').onsubmit=async e=>{
   const bytes=await getBytes('icerik');
   const source=await crypto.subtle.importKey('raw',enc.encode(secret+':'+code),'PBKDF2',false,['deriveKey']);
   const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:bytes.slice(0,16),iterations:600000,hash:'SHA-256'},source,{name:'AES-GCM',length:256},false,['decrypt']);
-  const html=await unlock(key,bytes.slice(16));
+  const payload=JSON.parse(await unlock(key,bytes.slice(16)));
+  if(!payload.html||!payload.assets||!/^[a-f0-9]{64}$/.test(payload.assets.key))throw Error('media');
+  const raw=Uint8Array.from(payload.assets.key.match(/../g),v=>parseInt(v,16));
+  mediaKey=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt']);
+  raw.fill(0);allowed=new Set(payload.assets.allow);controller=new AbortController();
+  const html=payload.html;
   field.value='';visible(false);
   frame=document.createElement('iframe');
   frame.title='Eğitim platformu önizlemesi';
@@ -141,9 +146,33 @@ $('form').onsubmit=async e=>{
  }
 };
 function closeFrame(){
- if(frame)frame.remove();frame=null;$('main').hidden=false;field.value='';message('');visible(false)
+ controller?.abort();controller=null;mediaKey=null;allowed.clear();if(frame)frame.remove();frame=null;$('main').hidden=false;field.value='';message('');visible(false)
 }
 window.addEventListener('message',e=>{if(frame&&e.source===frame.contentWindow&&e.data==='close-demo'){closeFrame();field.focus()}});
 window.addEventListener('pagehide',closeFrame);
+window.addEventListener('message',async e=>{
+ if(!frame||e.source!==frame.contentWindow||e.data?.kind!=='asset'||e.ports.length!==1)return;
+ const port=e.ports[0],id=e.data.id,signal=controller.signal,sessionKey=mediaKey;
+ try{
+  if(!allowed.has(id)||!/^m-[0-9a-f]{32}$/.test(id))throw Error('asset');
+  const result=await fetch(id+'.bin',{credentials:'omit',signal,referrerPolicy:'no-referrer'});
+  if(!result.ok)throw Error('network');
+  const length=Number(result.headers.get('content-length'));
+  let bytes;
+  if(length>0&&length<48000000&&result.body?.getReader){
+   bytes=new Uint8Array(length);const reader=result.body.getReader();let received=0,last=0;
+   for(;;){
+    const part=await reader.read();if(part.done)break;
+    bytes.set(part.value,received);received+=part.value.length;
+    const pct=Math.floor(100*received/length);
+    if(pct>=last+3){port.postMessage({pct});last=pct}
+   }
+   if(received!==length)throw Error('length');
+  }else bytes=new Uint8Array(await result.arrayBuffer());
+  const buffer=await crypto.subtle.decrypt({name:'AES-GCM',iv:bytes.subarray(0,12)},sessionKey,bytes.subarray(12));
+  if(!signal.aborted)port.postMessage({buffer},[buffer]);
+ }catch{if(!signal.aborted)port.postMessage({error:true})}
+ finally{port.close()}
+});
 </script>
 </body></html>
