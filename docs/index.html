@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'self'; img-src data: blob:; media-src blob: data:; frame-src 'self' about: blob:; form-action 'none'; base-uri 'none'">
+<title>Özel önizleme</title>
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;color:#123947;background:#f4f6f1}
+body,h1,p,figure{margin:0}
+body{background:radial-gradient(ellipse at 91% 100%,#fbeacc88,transparent 54%),radial-gradient(ellipse at 8% 0,#c4e2da77,transparent 55%);min-height:100vh;min-height:100dvh}
+[hidden]{display:none!important}
+main{display:grid;place-items:center;padding:38px;min-height:100vh;min-height:100dvh}
+.card{display:grid;grid-template-columns:49fr 51fr;max-width:1060px;width:100%;min-height:clamp(534px,69vh,650px);border:1px solid #16474215;box-shadow:0 25px 80px -34px #15394442,0 6px 18px #233a4210;background:#fff;border-radius:28px;overflow:hidden}
+figure{position:relative;isolation:isolate;display:flex;align-items:flex-end;background:#16464b;min-width:0}
+#hero{position:absolute;width:100%;height:100%;inset:0;object-fit:cover;object-position:51% center;z-index:-2}
+figure:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#082935ed,transparent 46%)}
+figcaption{padding:0 8% 9%;color:white;display:grid;gap:11px}
+.kicker{font-weight:680;letter-spacing:.19em;font-size:11.5px;line-height:1.4;display:flex;align-items:center;gap:12px;color:#ffe0a2}
+.kicker:before{content:"";width:34px;height:2px;background:#ffcf74}
+#title{font:400 clamp(44px,4.4vw,65px)/1.09 Georgia,serif;letter-spacing:-.04em}
+.right{padding:48px clamp(36px,5.1vw,78px);align-self:center}
+#logo{width:184px;display:block;margin:0 0 clamp(38px,5vh,64px)}
+h1{line-height:1.16;font-size:clamp(31px,2.65vw,41px);letter-spacing:-.044em;font-weight:660;margin-bottom:13px}
+p{color:#506571;line-height:1.55;text-wrap:pretty}
+form{margin-top:31px}
+label{display:block;font-size:14px;font-weight:620;margin:0 0 9px}
+.field{display:flex;align-items:center;border-radius:12px;border:1.5px solid #b4c6c8;background:white;position:relative}
+.field:focus-within{border-color:#077868;box-shadow:0 0 0 4px #117d7017}
+.field:has([aria-invalid=true]){border-color:#9a3433;box-shadow:0 0 0 4px #9a343310}
+input{appearance:none;flex:1;min-width:0;border:none;font:600 18px/1.15 ui-monospace,Menlo,Consolas,monospace;background:transparent;color:#102f43;letter-spacing:1.6px;height:55px;padding:0 0 0 16px;outline:none}
+input::placeholder{font-size:16px;letter-spacing:1.4px;color:#7f9298;font-weight:450}
+button{cursor:pointer;font:inherit;border:0;display:flex;align-items:center;justify-content:center}
+button:focus-visible{outline:3px solid #d49c37;outline-offset:3px}
+button:disabled{cursor:wait;opacity:.7}
+#eye{width:50px;height:46px;color:#416273;background:transparent;border-radius:10px}
+#eye:hover{background:#f1f6f6}
+#eye[aria-pressed=false] .slash{display:none}
+#submit{font-size:16px;font-weight:650;background:#066b60;color:white;min-height:55px;width:100%;border-radius:12px;gap:15px;margin-top:20px;transition:background .18s}
+#submit:hover{background:#0b544e}
+#submit svg{transition:transform .18s}#submit:hover svg{transform:translateX(3px)}
+.note{display:flex;align-items:center;gap:9px;font-size:13px;line-height:1.5;color:#536a74;margin-top:22px}.note svg{color:#1a706c;flex:none}
+#error{font-size:14px;color:#982f2d;margin-top:10px}#error:empty{display:none}
+#status,#invalid, noscript{width:min(100%,450px);background:white;border-radius:20px;padding:38px;box-shadow:0 10px 40px #15394410}
+#invalid h1{font-size:28px}
+iframe{position:fixed;inset:0;width:100%;height:100%;border:none;background:white}
+@media(max-width:890px){main{padding:24px}.right{padding:42px 30px}.card{grid-template-columns:42fr 58fr}.kicker{font-size:10px}#title{font-size:39px}}
+@media(max-width:685px){main{padding:18px 15px}.card{display:block;max-width:445px;min-height:0;border-radius:22px}figure{height:clamp(130px,26vh,210px)}#hero{object-position:50% 32%}figcaption{padding:0 23px 21px;gap:6px}.kicker{font-size:9.5px;letter-spacing:.145em}.kicker:before{width:21px}#title{font-size:36px}figure:after{background:linear-gradient(34deg,#072d3aeb,transparent 70%)}.right{padding:25px 25px 30px}#logo{width:144px;margin-bottom:27px}h1{font-size:29px;margin-bottom:10px}p{font-size:15px}form{margin-top:23px}input{height:50px}#submit{margin-top:16px;min-height:51px}.note{margin-top:18px;font-size:12.5px}}
+@media(max-height:660px) and (max-width:685px){main{padding:10px}figure{height:110px}.right{padding:20px 22px}#logo{margin-bottom:17px}form{margin-top:16px}figcaption{padding-bottom:15px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<div id="status" role="status">Davetiniz açılıyor…</div>
+<noscript>Önizlemeyi açabilmek için tarayıcınızda JavaScript’i etkinleştirin.</noscript>
+<section id="invalid" hidden><h1>Davet bağlantısı gerekli</h1><p>Size gönderilen özel bağlantının tamamını açın. Davet kodunu ardından girebilirsiniz.</p></section>
+<div class="card" hidden>
+<figure><img id="hero" alt=""><figcaption><span class="kicker">EĞİTİM PLATFORMU</span><span id="title"></span></figcaption></figure>
+<div class="right"><img id="logo" alt="">
+<h1>Hoş geldiniz</h1>
+<p>Önizlemeye başlamak için size iletilen davet kodunu girin.</p>
+<form autocomplete="off">
+<label for="code">Davet kodu</label>
+<div class="field">
+<input type="password" id="code" required placeholder="XXXX-XXXX-XXXX" maxlength="30" autocomplete="one-time-code" autocapitalize="characters" spellcheck="false" aria-describedby="error">
+<button id="eye" type="button" aria-label="Kodu göster" aria-pressed="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M2 12Q12-3 22 12Q12 27 2 12Z"/><circle cx="12" cy="12" r="3.1"/><path class="slash" d="M3 3l18 18"/></svg></button>
+</div>
+<p id="error" role="alert"></p>
+<button id="submit" type="submit"><span>Önizlemeyi aç</span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+</form>
+<p class="note"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="4" y="10" width="16" height="12" rx="3"/><path d="M7 10V7a5 5 0 0110 0v3m-5 5v2"/></svg>Örnek verilerle çalışır. Değişiklikler kaydedilmez.</p>
+</div></div>
+</main>
+<script>
+'use strict';
+const $=s=>document.querySelector(s);
+const secret=location.hash.slice(1),enc=new TextEncoder(),dec=new TextDecoder('utf-8',{fatal:true});
+const field=$('#code'),eye=$('#eye'),button=$('#submit'),card=$('.card');
+let frame=null;
+window.addEventListener('hashchange',()=>location.reload());
+async function getBytes(name){
+ const r=await fetch(name+'.bin',{credentials:'omit',referrerPolicy:'no-referrer',cache:'no-cache'});
+ if(!r.ok)throw new Error('file');
+ return new Uint8Array(await r.arrayBuffer())
+}
+async function unlock(key,data){
+ return dec.decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:data.slice(0,12)},key,data.slice(12)))
+}
+function unavailable(retry=false){
+ $('#status').hidden=true;$('#invalid').hidden=false;
+ if(retry){$('#invalid h1').textContent='Önizleme yüklenemedi';$('#invalid p').textContent='İnternet bağlantınızı kontrol edip sayfayı yenileyin. Güncel bir tarayıcı kullandığınızdan emin olun.'}
+}
+(async()=>{
+ if(!/^[0-9a-f]{64}$/.test(secret)||window.self!==window.top)return unavailable();
+ if(!window.crypto?.subtle)return unavailable(true);
+ try{
+  const cover=await getBytes('kapak');
+  const k=await crypto.subtle.importKey('raw',await crypto.subtle.digest('SHA-256',enc.encode('cover-v1:'+secret)),'AES-GCM',false,['decrypt']);
+  const intro=JSON.parse(await unlock(k,cover));
+  document.title=intro.title+' · Önizleme';$('#title').textContent=intro.title;
+  $('#logo').src='data:image/png;base64,'+intro.logo;$('#logo').alt=intro.title;
+  $('#hero').src='data:image/jpeg;base64,'+intro.hero;
+  $('#status').hidden=true;card.hidden=false;
+  if(matchMedia('(pointer:fine)').matches)field.focus({preventScroll:true});
+ }catch(e){unavailable(e.name!=='OperationError')}
+})();
+function visible(v){
+ field.type=v?'text':'password';eye.setAttribute('aria-pressed',String(v));
+ eye.setAttribute('aria-label',v?'Kodu gizle':'Kodu göster')
+}
+eye.onclick=()=>visible(field.type==='password');
+const message=s=>{$('#error').textContent=s;field.setAttribute('aria-invalid',s?'true':'false')};
+field.addEventListener('input',()=>message(''));
+$('form').onsubmit=async e=>{
+ e.preventDefault();if(button.disabled||frame)return;
+ const code=field.value.replace(/[\s–—-]/g,'').toUpperCase();
+ if(!/^[A-Z2-9]{12}$/.test(code)){message('Davet kodundaki 12 harf ve rakamı kontrol edin.');field.focus();return}
+ message('');button.disabled=field.disabled=true;$('#submit span').textContent='Açılıyor…';
+ try{
+  const bytes=await getBytes('icerik');
+  const source=await crypto.subtle.importKey('raw',enc.encode(secret+':'+code),'PBKDF2',false,['deriveKey']);
+  const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:bytes.slice(0,16),iterations:600000,hash:'SHA-256'},source,{name:'AES-GCM',length:256},false,['decrypt']);
+  const html=await unlock(key,bytes.slice(16));
+  field.value='';visible(false);
+  frame=document.createElement('iframe');
+  frame.title='Eğitim platformu önizlemesi';
+  frame.setAttribute('sandbox','allow-scripts allow-modals');
+  frame.setAttribute('allow','fullscreen');
+  frame.setAttribute('referrerpolicy','no-referrer');
+  frame.srcdoc=html;$('main').hidden=true;document.body.append(frame);frame.focus()
+ }catch(e){
+  message(e.name==='OperationError'?'Kod bu davetle eşleşmedi. Kontrol edip tekrar deneyin.':'Önizleme yüklenemedi. İnternet bağlantınızı kontrol edip tekrar deneyin.');
+ }finally{
+  button.disabled=field.disabled=false;$('#submit span').textContent='Önizlemeyi aç';
+  if(!frame){field.focus();field.select()}
+ }
+};
+function closeFrame(){
+ if(frame)frame.remove();frame=null;$('main').hidden=false;field.value='';message('');visible(false)
+}
+window.addEventListener('message',e=>{if(frame&&e.source===frame.contentWindow&&e.data==='close-demo'){closeFrame();field.focus()}});
+window.addEventListener('pagehide',closeFrame);
+</script>
+</body></html>
